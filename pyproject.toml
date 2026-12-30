@@ -1,0 +1,27 @@
+[project]
+name = "quickvoice"
+version = "0.1.0"
+description = "A small, fast local voice generator for videos and AI agents"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11,<3.14"
+dependencies = ["omnivoice==0.2.1", "torch==2.10.0", "torchaudio==2.10.0", "transformers==5.27.1", "num2words", "soundfile"]
+
+[project.scripts]
+quickvoice = "quickvoice:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+include = ["quickvoice.py"]
+
+[tool.uv.sources]
+torch = { index = "pytorch", marker = "sys_platform != 'darwin'" }
+torchaudio = { index = "pytorch", marker = "sys_platform != 'darwin'" }
+
+[[tool.uv.index]]
+name = "pytorch"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

@@ -1,0 +1,10 @@
+/model/
+/model.part/
+/voices/
+/check/
+/check.py
+/*.bat
+/.venv/
+*.wav
+*.pt
+__pycache__/
